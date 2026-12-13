@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Kamalii🫶🏻🖤</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Floating heart animation rising inside the card frame */
+    @keyframes floatUpHeart {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-660px) scale(1.15) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    /* Gentle floating bob for balloons */
+    @keyframes bobFloat {
+      0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-8px);
+      }
+    }
+
+    /* Gentle bob for gift box emoji */
+    @keyframes giftBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* Candle flame flicker */
+    @keyframes flameFlicker {
+      from {
+        transform: scale(1) rotate(-2deg);
+      }
+      to {
+        transform: scale(1.08, 0.94) rotate(2deg);
+      }
+    }
+
+    /* Shake feedback on incorrect PIN */
+    @keyframes shakePin {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* Smooth screen entrance */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bg-heart-particle {
+      position: absolute;
+      bottom: -32px;
+      color: rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+      animation: floatUpHeart linear infinite;
+    }
+
+    .balloon-item {
+      position: absolute;
+      width: 74px;
+      height: 90px;
+      cursor: pointer;
+      animation: bobFloat 2.6s ease-in-out infinite;
+      transition: transform 0.22s ease, opacity 0.25s ease;
+    }
+
+    .balloon-item.popped {
+      transform: translate(-50%, -50%) scale(1.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .flame-group {
+      transform-origin: 100px 58px;
+      animation: flameFlicker 0.18s infinite alternate;
+    }
+
+    .flame-group.blown {
+      display: none;
+    }
+
+    .shake-anim {
+      animation: shakePin 0.35s ease;
+    }
+
+    .step-fade {
+      animation: fadeSlideIn 0.32s ease;
+    }
+
+    .gift-bob-anim {
+      animation: giftBob 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-gradient-to-br from-rose-100 via-pink-50 to-rose-200 text-rose-950 font-sans antialiased flex items-center justify-center p-3 sm:p-6">
+  <!-- Centered Interactive Birthday Greeting Card Frame -->
+  <div
+    id="cardFrame"
+    class="relative w-full max-w-[390px] sm:max-w-[410px] h-[640px] sm:h-[670px] rounded-[34px] overflow-hidden shadow-[0_24px_60px_rgba(190,24,93,0.28)] border-4 border-white/90 flex flex-col bg-gradient-to-b from-[#ffd6e7] via-[#ffc2dc] to-[#ffadd2]"
+  >
+    <!-- Floating Background Hearts Layer -->
+    <div id="cardHeartsLayer" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Scoped Confetti Canvas -->
+    <canvas id="cardConfettiCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- Card Top Navigation Bar -->
+    <div class="relative z-20 h-14 px-4 pt-3 flex items-center justify-between shrink-0">
+      <div class="w-16"></div>
+
+      <div class="flex items-center gap-1.5">
+        <span id="stepCounterBadge" class="px-2.5 py-1 rounded-full bg-white/60 text-rose-900 text-[11px] font-semibold">
+          1 / 8
+        </span>
+        <button
+          id="cardMusicToggleBtn"
+          type="button"
+          onclick="toggleBackgroundMusic()"
+          title="Toggle background music"
+          class="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white text-rose-800 text-[11px] font-semibold shadow-sm transition cursor-pointer"
+        >
+          🔊
+        </button>
+      </div>
+
+      <div class="w-16"></div>
+    </div>
+
+    <!-- Interactive Card Screens Container -->
+    <div class="relative z-10 flex-1 px-5 pb-6 flex flex-col justify-center overflow-y-auto">
+      <!-- STEP 0: PASSCODE -->
+      <section id="step-0" class="card-step step-fade flex flex-col items-center justify-center text-center">
+        <div class="w-12 h-12 rounded-2xl bg-white/85 flex items-center justify-center text-2xl shadow-sm mb-2">
+          🔐
+        </div>
+        <div class="text-xs font-bold tracking-[0.14em] text-rose-800 uppercase mb-3">
+          ENTER PASSCODE
+        </div>
+        <div id="pinSlots" class="flex items-center justify-center gap-2.5 mb-2.5">
+          <div class="w-11 h-11 rounded-xl bg-rose-600 text-white text-2xl font-bold flex items-center justify-center shadow"></div>
+          <div class="w-11 h-11 rounded-xl bg-rose-600 text-white text-2xl font-bold flex items-center justify-center shadow"></div>
+          <div class="w-11 h-11 rounded-xl bg-rose-600 text-white text-2xl font-bold flex items-center justify-center shadow"></div>
+          <div class="w-11 h-11 rounded-xl bg-rose-600 text-white text-2xl font-bold flex items-center justify-center shadow"></div>
+        </div>
+        <p id="pinHelperText" class="text-xs text-rose-900/90 mb-5 min-h-[18px]">
+          Something special is waiting for you (passcode: 1412)
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-[228px] mx-auto">
+          <button type="button" onclick="tapPin('1')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">1</button>
+          <button type="button" onclick="tapPin('2')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">2</button>
+          <button type="button" onclick="tapPin('3')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">3</button>
+          <button type="button" onclick="tapPin('4')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">4</button>
+          <button type="button" onclick="tapPin('5')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">5</button>
+          <button type="button" onclick="tapPin('6')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">6</button>
+          <button type="button" onclick="tapPin('7')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">7</button>
+          <button type="button" onclick="tapPin('8')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">8</button>
+          <button type="button" onclick="tapPin('9')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">9</button>
+          <div class="w-16 h-16"></div>
+          <button type="button" onclick="tapPin('0')" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-xl font-semibold shadow transition cursor-pointer">0</button>
+          <button type="button" onclick="backspacePin()" class="w-16 h-16 rounded-full bg-white/75 hover:bg-white active:scale-95 text-rose-800 text-lg font-semibold shadow transition cursor-pointer">⌫</button>
+        </div>
+      </section>
+
+      <!-- STEP 1: COUNTDOWN -->
+      <section id="step-1" class="card-step step-fade hidden flex-col items-center justify-center text-center">
+        <div class="text-[11px] font-bold tracking-[0.12em] text-rose-800 uppercase">
+          SOMEONE CRAFTED SOMETHING MAGICAL FOR
+        </div>
+        <div id="countdownName" class="font-script text-5xl text-rose-600 my-2 leading-tight">
+          Kamalii🫶🏻🖤
+        </div>
+        <div class="text-[11px] font-bold tracking-[0.14em] text-rose-800 uppercase mb-3">
+          IT'S TIME!
+        </div>
+
+        <div class="flex items-center justify-center gap-4 mb-7">
+          <div class="flex flex-col items-center">
+            <span id="cdHrs" class="text-3xl font-bold text-rose-600 tracking-wider">00</span>
+            <span class="text-[11px] font-semibold text-rose-900/80">HRS</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="cdMin" class="text-3xl font-bold text-rose-600 tracking-wider">00</span>
+            <span class="text-[11px] font-semibold text-rose-900/80">MIN</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="cdSec" class="text-3xl font-bold text-rose-600 tracking-wider">00</span>
+            <span class="text-[11px] font-semibold text-rose-900/80">SEC</span>
+          </div>
+        </div>
+
+        <p id="timerLockStatus" class="text-xs text-rose-900/85 mb-4 min-h-[18px]">
+          Waiting for the countdown to finish before opening...
+        </p>
+
+        <button
+          id="beginStep2Btn"
+          type="button"
+          onclick="handleBeginAfterTimer()"
+          class="px-8 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-semibold text-sm shadow-lg active:scale-95 transition cursor-pointer"
+        >
+          Begin
+        </button>
+      </section>
+
+      <!-- STEP 2: GREETING & BEARS -->
+      <section id="step-2" class="card-step step-fade hidden flex-col items-center justify-center text-center">
+        <h2 id="greetingTitle" class="font-script text-[38px] text-rose-700 leading-tight mb-1">
+          Happy Birthday, Kamalii🫶🏻🖤
+        </h2>
+
+        <!-- Brown & White Bears + Cake SVG -->
+        <svg class="w-56 h-48 my-2" viewBox="0 0 240 200" aria-label="Brown and white bears with birthday cake">
+          <!-- Cake -->
+          <rect x="75" y="130" width="90" height="44" rx="10" fill="#fff" stroke="#e91e63" stroke-width="2.5" />
+          <path d="M75 144 Q90 154 105 144 T135 144 T165 144 L165 135 L75 135 Z" fill="#ff80ab" />
+          <text x="120" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2185b">HAPPY BIRTHDAY</text>
+          <!-- Left Brown Bear -->
+          <circle cx="52" cy="86" r="12" fill="#8d5524" />
+          <circle cx="96" cy="86" r="12" fill="#8d5524" />
+          <circle cx="74" cy="113" r="30" fill="#a46834" />
+          <circle cx="74" cy="120" r="11" fill="#e0ac69" />
+          <circle cx="65" cy="109" r="3" fill="#2b1608" />
+          <circle cx="83" cy="109" r="3" fill="#2b1608" />
+          <circle cx="74" cy="117" r="3.5" fill="#2b1608" />
+          <polygon points="62,85 86,85 74,65" fill="#ff5252" />
+          <!-- Right White Bear -->
+          <circle cx="144" cy="86" r="12" fill="#f7f7f7" stroke="#ddd" stroke-width="1.5" />
+          <circle cx="188" cy="86" r="12" fill="#f7f7f7" stroke="#ddd" stroke-width="1.5" />
+          <circle cx="166" cy="113" r="30" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5" />
+          <circle cx="157" cy="109" r="3" fill="#333" />
+          <circle cx="175" cy="109" r="3" fill="#333" />
+          <circle cx="166" cy="117" r="3.5" fill="#333" />
+          <polygon points="154,85 178,85 166,65" fill="#40c4ff" />
+        </svg>
+
+        <p class="text-sm text-rose-900 mb-4">Are you excited for what's next?</p>
+
+        <div class="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="goToStep(3)"
+            class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white text-sm font-semibold shadow-md active:scale-95 transition cursor-pointer"
+          >
+            Yes
+          </button>
+          <button
+            type="button"
+            onclick="goToStep(3)"
+            class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-rose-800 text-sm font-semibold border border-rose-200 active:scale-95 transition cursor-pointer"
+          >
+            No
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: POP ALL 4 BALLOONS -->
+      <section id="step-3" class="card-step step-fade hidden flex-col items-center justify-between text-center h-full pt-1">
+        <div>
+          <h2 class="font-script text-[34px] text-rose-700 leading-tight">Pop all 4 balloons</h2>
+          <p id="balloonProgressText" class="text-xs text-rose-900/80">0 of 4 popped</p>
+        </div>
+
+        <div id="balloonField" class="relative w-full flex-1 min-h-[380px]"></div>
+
+        <button
+          type="button"
+          onclick="resetBalloons()"
+          class="px-3.5 py-1.5 rounded-full bg-white/75 hover:bg-white text-rose-800 text-xs font-semibold shadow-sm cursor-pointer"
+        >
+          Reset Balloons
+        </button>
+      </section>
+
+      <!-- STEP 4: BLOW THE CANDLE -->
+      <section id="step-4" class="card-step step-fade hidden flex-col items-center justify-center text-center">
+        <h2 id="candleTitle" class="font-script text-[34px] text-rose-700 leading-tight">
+          Blow the candle, Kamalii🫶🏻🖤
+        </h2>
+        <p class="text-xs text-rose-900/80 mt-1">Close your eyes &amp; make a wish</p>
+
+        <div onclick="blowOutCandle()" class="my-6 cursor-pointer active:scale-95 transition" title="Tap to blow out candle">
+          <svg width="200" height="170" viewBox="0 0 200 170" class="mx-auto">
+            <ellipse cx="100" cy="146" rx="72" ry="14" fill="#f8bbd0" />
+            <rect x="42" y="102" width="116" height="42" rx="10" fill="#fff" />
+            <path d="M42 114 Q62 126 82 114 T122 114 T158 114 L158 104 L42 104 Z" fill="#f48fb1" />
+            <rect x="94" y="64" width="12" height="40" rx="4" fill="#ff7043" />
+            <g id="candleFlameGroup" class="flame-group">
+              <path d="M100 32 C112 46 112 60 100 64 C88 60 88 46 100 32 Z" fill="#ffca28" />
+              <path d="M100 42 C106 50 106 58 100 61 C94 58 94 50 100 42 Z" fill="#ff5722" />
+            </g>
+          </svg>
+        </div>
+
+        <button
+          id="blowCandleBtn"
+          type="button"
+          onclick="blowOutCandle()"
+          class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white text-sm font-semibold shadow-md active:scale-95 transition cursor-pointer"
+        >
+          🌬️ Tap to Blow Candle
+        </button>
+      </section>
+
+      <!-- STEP 5: ROSE BOUQUET -->
+      <section id="step-5" class="card-step step-fade hidden flex-col items-center justify-between text-center h-full">
+        <h2 class="font-script text-[34px] text-rose-700 leading-tight mb-1">
+          Your Rose Bouquet 🌹
+        </h2>
+
+        <div class="relative w-full flex-1 max-h-[455px] flex items-center justify-center">
+          <!-- Staggered Floating Note Pills -->
+          <div id="bouquetNotesLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
+
+          <!-- Left Heart Tree -->
+          <svg class="absolute left-0 bottom-2 w-20 h-28 opacity-90" viewBox="0 0 100 120">
+            <path d="M50 118 Q48 75 50 45" stroke="#8d6e63" stroke-width="6" fill="none" stroke-linecap="round" />
+            <circle cx="34" cy="48" r="12" fill="#f48fb1" />
+            <circle cx="66" cy="48" r="12" fill="#f48fb1" />
+            <circle cx="50" cy="32" r="14" fill="#f06292" />
+            <circle cx="42" cy="60" r="10" fill="#f8bbd0" />
+            <circle cx="58" cy="58" r="10" fill="#f8bbd0" />
+          </svg>
+
+          <!-- Bouquet -->
+          <svg class="w-56 h-60 z-10 drop-shadow-md" viewBox="0 0 240 260">
+            <polygon points="62,125 178,125 142,225 98,225" fill="#f5e6d3" stroke="#e6ccb2" stroke-width="2" />
+            <polygon points="52,115 105,135 98,175 45,145" fill="#fffaf2" />
+            <polygon points="188,115 135,135 142,175 195,145" fill="#fffaf2" />
+            <g id="bouquetRosesGroup"></g>
+            <path d="M120 172 Q95 162 92 178 Q96 190 120 176 Q144 190 148 178 Q145 162 120 172 Z" fill="#e53935" />
+            <path d="M116 176 L102 208 L112 204 L120 182 Z" fill="#c62828" />
+            <path d="M124 176 L138 208 L128 204 L120 182 Z" fill="#c62828" />
+          </svg>
+
+          <!-- Right Heart Tree -->
+          <svg class="absolute right-0 bottom-2 w-20 h-28 opacity-90 -scale-x-100" viewBox="0 0 100 120">
+            <path d="M50 118 Q48 75 50 45" stroke="#8d6e63" stroke-width="6" fill="none" stroke-linecap="round" />
+            <circle cx="34" cy="48" r="12" fill="#f48fb1" />
+            <circle cx="66" cy="48" r="12" fill="#f48fb1" />
+            <circle cx="50" cy="32" r="14" fill="#f06292" />
+            <circle cx="42" cy="60" r="10" fill="#f8bbd0" />
+            <circle cx="58" cy="58" r="10" fill="#f8bbd0" />
+          </svg>
+        </div>
+
+        <button
+          id="bouquetContinueBtn"
+          type="button"
+          onclick="goToStep(6)"
+          class="hidden mt-1 px-7 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white text-sm font-semibold shadow-md active:scale-95 transition cursor-pointer z-20"
+        >
+          Continue →
+        </button>
+      </section>
+
+      <!-- STEP 6: ENVELOPE & LETTER -->
+      <section id="step-6" class="card-step step-fade hidden flex-col items-center justify-center text-center">
+        <h2 class="font-script text-[33px] text-rose-700 leading-tight">A Message From My Heart</h2>
+        <p id="envelopeSubText" class="text-xs text-rose-900/80 mt-0.5 mb-4">Tap to open</p>
+
+        <!-- Closed Envelope -->
+        <div
+          id="closedEnvelopeView"
+          onclick="openEnvelopeLetter()"
+          class="w-64 h-44 rounded-2xl bg-gradient-to-b from-[#fff5f8] to-[#ffd6e6] shadow-lg relative flex items-end justify-center pb-4 cursor-pointer active:scale-95 transition overflow-hidden"
+        >
+          <div
+            class="absolute top-0 left-0 w-0 h-0"
+            style="border-left: 128px solid transparent; border-right: 128px solid transparent; border-top: 88px solid #ff9ec7;"
+          ></div>
+          <svg class="absolute top-0 left-0 w-64 h-24 pointer-events-none" viewBox="0 0 256 96">
+            <polyline points="0,0 128,88 256,0" fill="none" stroke="#e6b85c" stroke-width="3" />
+          </svg>
+          <span class="relative z-10 text-[11px] font-bold tracking-[0.12em] text-rose-800 uppercase">
+            TAP TO OPEN
+          </span>
+        </div>
+
+        <!-- Opened Letter -->
+        <div
+          id="openedLetterView"
+          class="hidden w-full max-h-[420px] overflow-y-auto rounded-2xl bg-[#fff9fb] p-5 text-left shadow-lg border border-pink-100"
+        >
+          <div id="letterContentText" class="font-script text-[21px] leading-[1.42] text-rose-950 whitespace-pre-line"></div>
+          <div class="text-right text-2xl mt-2">🧸🧸</div>
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <butto
